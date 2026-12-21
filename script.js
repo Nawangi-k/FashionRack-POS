@@ -1,12 +1,4 @@
 
-/* ==========================================
-   FASHIONRACK POS
-   COMPLETE JAVASCRIPT
-========================================== */
-
-
-/* 1. INITIAL VARIABLES */
-
 let discountRate = 0;
 
 let selectedFilter = "all";
@@ -39,10 +31,6 @@ let orders = [];
 let nextOrderId = 1;
 
 
-/* ==========================================
-   2. SHOPPING CART
-========================================== */
-
 const cartItems = document.getElementById("cart-items");
 
 
@@ -74,10 +62,6 @@ function displayCart() {
 }
 
 
-/* ==========================================
-   3. CALCULATE TOTAL
-========================================== */
-
 function calculateTotal() {
 
     let subtotal = 0;
@@ -104,9 +88,6 @@ function calculateTotal() {
 }
 
 
-/* ==========================================
-   4. DISCOUNT
-========================================== */
 
 document.getElementById("discount-btn").addEventListener("click", function() {
 
@@ -123,11 +104,6 @@ document.getElementById("discount-btn").addEventListener("click", function() {
     calculateTotal();
 
 });
-
-
-/* ==========================================
-   5. CHECKOUT AND RECEIPT
-========================================== */
 
 function checkout() {
 
@@ -164,9 +140,6 @@ function checkout() {
 
     let total = subtotal - discount;
 
-
-    // Create a new order
-
     const order = {
 
         id: nextOrderId,
@@ -199,8 +172,6 @@ function checkout() {
 
     nextOrderId++;
 
-
-    // Display receipt
 
     const receiptItems = document.getElementById("receipt-items");
 
@@ -238,8 +209,6 @@ function checkout() {
     document.getElementById("receipt").style.display = "block";
 
 
-    // Update order list
-
     displayOrders();
 
 
@@ -256,11 +225,6 @@ function checkout() {
 
 }
 
-
-/* ==========================================
-   6. PRODUCT CATEGORY FILTERING
-========================================== */
-
 const filterButtons = document.querySelectorAll(".categories button");
 
 filterButtons.forEach(function(button) {
@@ -276,9 +240,6 @@ filterButtons.forEach(function(button) {
 });
 
 
-/* ==========================================
-   7. CUSTOMER MANAGEMENT
-========================================== */
 
 let customers = [];
 
@@ -427,10 +388,6 @@ function editCustomer(index) {
 
 }
 
-
-/* ==========================================
-   8. PRODUCT MANAGEMENT
-========================================== */
 
 let managedProducts = [];
 
@@ -648,10 +605,6 @@ function editManagedProduct(index) {
 }
 
 
-/* ==========================================
-   9. DISPLAY PRODUCTS
-========================================== */
-
 function displayProducts() {
 
     const productList = document.querySelector(".product-list");
@@ -712,10 +665,6 @@ function displayProducts() {
 
 }
 
-
-/* ==========================================
-   10. ORDER MANAGEMENT
-========================================== */
 
 const ordersList = document.getElementById("orders-list");
 
@@ -797,7 +746,7 @@ function displayOrders() {
         orderItem.appendChild(total);
 
 
-        // Edit order button
+        
 
         const editButton = document.createElement("button");
 
@@ -810,7 +759,7 @@ function displayOrders() {
         });
 
 
-        // Delete order button
+       
 
         const deleteButton = document.createElement("button");
 
@@ -834,8 +783,6 @@ function displayOrders() {
 
 }
 
-
-/* EDIT ORDER */
 
 function editOrder(index) {
 
@@ -886,7 +833,7 @@ function editOrder(index) {
 }
 
 
-/* DELETE ORDER */
+
 
 function deleteOrder(index) {
 
@@ -905,11 +852,6 @@ function deleteOrder(index) {
     }
 
 }
-
-
-/* ==========================================
-   11. DISPLAY ALL INFORMATION
-========================================== */
 
 displayProducts();
 
