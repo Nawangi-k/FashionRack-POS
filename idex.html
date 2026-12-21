@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FashionRack POS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="pos-container">
+
+        <!-- HEADER -->
+
+        <header>
+            <h1>FashionRack POS</h1>
+            <p>Clothing Store Management System</p>
+        </header>
+
+
+        <!-- CUSTOMER MANAGEMENT -->
+
+        <section class="customer-section">
+
+            <h2>Customer Management</h2>
+
+            <input
+                type="text"
+                id="customer-name"
+                placeholder="Enter customer name"
+            >
+
+            <input
+                type="text"
+                id="customer-phone"
+                placeholder="Enter phone number"
+            >
+
+            <button id="add-customer-btn">
+                Add Customer
+            </button>
+
+            <div id="customer-list">
+                <p>No customers added yet.</p>
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTS AND SHOPPING CART -->
+
+        <main>
+
+            <!-- PRODUCT SECTION -->
+
+            <section class="products-section">
+
+                <h2>Our Products</h2>
+
+                <div class="categories">
+
+                    <button data-filter="all">All</button>
+
+                    <button data-filter="shirts">Shirts</button>
+
+                    <button data-filter="pants">Pants</button>
+
+                    <button data-filter="accessories">Accessories</button>
+
+                </div>
+
+                <div class="product-list">
+
+                    <div class="product" data-category="shirts">
+                        <h3>T-Shirt</h3>
+                        <p>Rs. 2500</p>
+                        <button>Add to Cart</button>
+                    </div>
+
+                    <div class="product" data-category="pants">
+                        <h3>Jeans</h3>
+                        <p>Rs. 4500</p>
+                        <button>Add to Cart</button>
+                    </div>
+
+                    <div class="product" data-category="accessories">
+                        <h3>Cap</h3>
+                        <p>Rs. 1200</p>
+                        <button>Add to Cart</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SHOPPING CART -->
+
+            <section class="cart-section">
+
+                <h2>Shopping Cart</h2>
+
+                <div id="cart-items">
+                    <p>Your cart is empty.</p>
+                </div>
+
+                <hr>
+
+                <p id="subtotal">
+                    Subtotal: Rs. 0.00
+                </p>
+
+                <p id="discount">
+                    Discount: Rs. 0.00
+                </p>
+
+                <button id="discount-btn">
+                    Apply 10% Discount
+                </button>
+
+                <h3 id="total">
+                    Total: Rs. 0.00
+                </h3>
+
+                <button id="checkout-btn" onclick="checkout()">
+                    Checkout
+                </button>
+
+
+                <!-- RECEIPT -->
+
+                <div class="receipt" id="receipt">
+
+                    <h2>FashionRack Receipt</h2>
+
+                    <p>Thank you for shopping with us!</p>
+
+                    <div id="receipt-items"></div>
+
+                    <hr>
+
+                    <p id="receipt-subtotal">
+                        Subtotal: Rs. 0.00
+                    </p>
+
+                    <p id="receipt-discount">
+                        Discount: Rs. 0.00
+                    </p>
+
+                    <h3 id="receipt-total">
+                        Total: Rs. 0.00
+                    </h3>
+
+                    <button onclick="window.print()">
+                        Print Receipt
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PRODUCT MANAGEMENT -->
+
+            <section class="product-management">
+
+                <h2>Product Management</h2>
+
+                <input
+                    type="text"
+                    id="new-product-name"
+                    placeholder="Product name"
+                >
+
+                <input
+                    type="number"
+                    id="new-product-price"
+                    placeholder="Product price"
+                >
+
+                <select id="new-product-category">
+
+                    <option value="shirts">Shirts</option>
+
+                    <option value="pants">Pants</option>
+
+                    <option value="accessories">Accessories</option>
+
+                </select>
+
+                <button id="add-product-btn">
+                    Add Product
+                </button>
+
+                <div id="managed-products">
+                    <p>No additional products yet.</p>
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- ORDER MANAGEMENT -->
+
+        <section class="order-management">
+
+            <h2>Order Management</h2>
+
+            <p class="order-description">
+                View and manage customer orders created through checkout.
+            </p>
+
+            <div id="orders-list">
+
+                <p>No orders have been placed yet.</p>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILE -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
