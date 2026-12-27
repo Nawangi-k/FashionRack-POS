@@ -1,9 +1,32 @@
+function saveData(key, data) {
 
-let discountRate = 0;
+    localStorage.setItem(
+        key,
+        JSON.stringify(data)
+    );
+
+}
+
+
+function loadData(key, defaultValue) {
+
+    const savedData = localStorage.getItem(key);
+
+    if (savedData === null) {
+
+        return defaultValue;
+
+    }
+
+    return JSON.parse(savedData);
+
+}
+
+let discountRate = loadData("discountRate", 0);
 
 let selectedFilter = "all";
 
-let products = [
+let products = loadData("products", [
     {
         name: "T-Shirt",
         price: 2500,
@@ -19,16 +42,15 @@ let products = [
         price: 1200,
         category: "accessories"
     }
-];
-
-let cart = [];
+]);
 
 
-// Order storage
+let cart = loadData("cart", []);
 
-let orders = [];
+let orders = loadData("orders", []);
 
-let nextOrderId = 1;
+let nextOrderId = loadData("nextOrderId", 1);
+
 
 
 const cartItems = document.getElementById("cart-items");
@@ -37,6 +59,10 @@ const cartItems = document.getElementById("cart-items");
 function displayCart() {
 
     cartItems.innerHTML = "";
+
+    saveData("cart", cart);
+
+    saveData("discountRate", discountRate);
 
     if (cart.length === 0) {
 
@@ -61,8 +87,9 @@ function displayCart() {
 
 }
 
-
 function calculateTotal() {
+
+    saveData("discountRate", discountRate);
 
     let subtotal = 0;
 
@@ -172,7 +199,6 @@ function checkout() {
 
     nextOrderId++;
 
-
     const receiptItems = document.getElementById("receipt-items");
 
     receiptItems.innerHTML = "";
@@ -214,9 +240,6 @@ function checkout() {
 
     alert("Checkout successful! Order ID: " + order.id);
 
-
-    // Clear shopping cart
-
     cart = [];
 
     discountRate = 0;
@@ -241,7 +264,7 @@ filterButtons.forEach(function(button) {
 
 
 
-let customers = [];
+let customers = loadData("customers", []);
 
 const customerName = document.getElementById("customer-name");
 
@@ -288,6 +311,8 @@ addCustomerButton.addEventListener("click", function() {
 function displayCustomers() {
 
     customerList.innerHTML = "";
+
+    saveData("customers", customers);
 
     if (customers.length === 0) {
 
@@ -389,7 +414,7 @@ function editCustomer(index) {
 }
 
 
-let managedProducts = [];
+let managedProducts = loadData("managedProducts", []);
 
 const newProductName = document.getElementById("new-product-name");
 
@@ -451,6 +476,8 @@ addProductButton.addEventListener("click", function() {
 function displayManagedProducts() {
 
     managedProductsList.innerHTML = "";
+
+    saveData("managedProducts", managedProducts);
 
     if (managedProducts.length === 0) {
 
@@ -604,12 +631,13 @@ function editManagedProduct(index) {
 
 }
 
-
 function displayProducts() {
 
     const productList = document.querySelector(".product-list");
 
     productList.innerHTML = "";
+
+    saveData("products", products);
 
     products.forEach(function(product) {
 
@@ -672,6 +700,10 @@ const ordersList = document.getElementById("orders-list");
 function displayOrders() {
 
     ordersList.innerHTML = "";
+
+    saveData("orders", orders);
+
+    saveData("nextOrderId", nextOrderId);
 
     if (orders.length === 0) {
 
@@ -831,7 +863,6 @@ function editOrder(index) {
     alert("Order updated successfully!");
 
 }
-
 
 
 
